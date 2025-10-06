@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Horizontal Carousel Vertical Rectangle Images</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #111 0%, #000 100%);
+      font-family: Arial, sans-serif;
+    }
+    .carousel-container {
+      width: 600px;
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: visible;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      /* Hide scrollbars across browsers */
+      -ms-overflow-style: none;  /* Internet Explorer 10+ */
+      scrollbar-width: none;  /* Firefox */
+    }
+    .carousel-container::-webkit-scrollbar {
+      display: none;  /* Safari and Chrome */
+    }
+    .carousel__item {
+      flex: 0 0 auto;
+      width: 250px; /* Fixed width for vertical rectangle shape */
+      height: 350px; /* Fixed taller height to create vertical (portrait) rectangle */
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      border-radius: 0;
+      display: block;
+      object-fit: cover; /* Ensures image fills the vertical rectangle without distortion (crops if needed) */
+    }
+    .carousel__item:hover {
+      transform: scale(1.1); /* Scale effect on hover without rotation */
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="carousel-container" id="carousel">
+    <img class="carousel__item" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Mountain Landscape" />
+    <img class="carousel__item" src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=80" alt="City Lights" />
+    <img class="carousel__item" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80" alt="Nature Portrait" />
+    <img class="carousel__item" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Beach Sunset" />
+    <img class="carousel__item" src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=800&q=80" alt="Mountain Lake" />
+    <img class="carousel__item" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Forest Path" />
+    <img class="carousel__item" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Ocean Waves" />
+  </div>
+
+  <script>
+    const carousel = document.getElementById('carousel');
+
+    const maxScroll = () => carousel.scrollWidth - carousel.clientWidth;
+
+    carousel.addEventListener('mousemove', e => {
+      const rect = carousel.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const percent = x / rect.width;
+      carousel.scrollLeft = percent * maxScroll();
+    });
+  </script>
+</body>
